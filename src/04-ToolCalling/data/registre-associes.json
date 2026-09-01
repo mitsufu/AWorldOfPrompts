@@ -1,0 +1,30 @@
+[
+  {
+    "nom": "Alice Martin",
+    "typePersonne": "Personne physique",
+    "role": "Directeur général",
+    "participationPourcent": 45,
+    "email": "alice.martin@promptopolis.example"
+  },
+  {
+    "nom": "Bob Dupont",
+    "typePersonne": "Personne physique",
+    "role": "Administrateur",
+    "participationPourcent": 30,
+    "email": "bob.dupont@promptopolis.example"
+  },
+  {
+    "nom": "Claire Leroy",
+    "typePersonne": "Personne physique",
+    "role": "Associé",
+    "participationPourcent": 15,
+    "email": "claire.leroy@promptopolis.example"
+  },
+  {
+    "nom": "Nova Ventures SRL",
+    "typePersonne": "Personne morale",
+    "role": "Associé",
+    "participationPourcent": 10,
+    "email": "contact@novaventures.example"
+  }
+]

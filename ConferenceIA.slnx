@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="src/01-HelloLlm/HelloLlm.csproj" />
+  <Project Path="src/02-ConversationMemory/ConversationMemory.csproj" />
+  <Project Path="src/03-StructuredOutput/StructuredOutput.csproj" />
+  <Project Path="src/04-ToolCalling/ToolCalling.csproj" />
+  <Project Path="src/05-WhereIsTheForeach/WhereIsTheForeach.csproj" />
+  <Project Path="src/06-Rag/Rag.csproj" />
+  <Project Path="src/07-Mcp/Mcp.csproj" />
+  <Project Path="src/08-AgentLoop/AgentLoop.csproj" />
+  <Project Path="src/09-MultiAgent/MultiAgent.csproj" />
+  <Project Path="src/PromptDemos.Common/PromptDemos.Common.csproj" />
+</Solution>

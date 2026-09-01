@@ -1,0 +1,216 @@
+STATUTS COORDONNÉS DE LA SOCIÉTÉ À RESPONSABILITÉ LIMITÉE
+« PROMPTOPOLIS »
+
+Document fictif créé exclusivement pour une démonstration technique.
+
+ENTRE LES SOUSSIGNÉS
+
+1. Madame Alice Martin, née à Namur le 14 février 1987, domiciliée à
+   5000 Namur, rue des Brasseurs 18 ;
+
+2. Monsieur Bob Dupont, né à Liège le 9 septembre 1985, domicilié à
+   4000 Liège, quai de la Dérivation 42 ;
+
+3. Madame Claire Leroy, née à Mons le 22 juin 1991, domiciliée à
+   7000 Mons, rue de la Coupe 7, associée sans mandat de gestion ;
+
+4. La société à responsabilité limitée « Nova Ventures », dont le siège est
+   établi à 1348 Louvain-la-Neuve, avenue des Arts 12, inscrite à la Banque-
+   Carrefour des Entreprises sous le numéro fictif BE 0799.123.456, représentée
+   par sa représentante permanente Sophie Lambert, associée sans mandat de
+   gestion ;
+
+il est constitué une société à responsabilité limitée régie par le Code belge
+des sociétés et des associations ainsi que par les présents statuts.
+
+TITRE I — FORME, DÉNOMINATION, SIÈGE, OBJET ET DURÉE
+
+Article 1 — Forme et dénomination
+
+La société adopte la forme d'une société à responsabilité limitée. Elle porte
+la dénomination « Promptopolis », en abrégé « Promptopolis SRL ».
+
+Tous les actes, factures, annonces, publications et autres documents émanant
+de la société mentionnent sa dénomination, précédée ou suivie immédiatement de
+la mention « société à responsabilité limitée » ou « SRL ».
+
+Article 2 — Siège
+
+Le siège est établi en Région wallonne, à 5000 Namur. L'organe d'administration
+peut transférer le siège en tout autre lieu de Belgique, pour autant que ce
+transfert n'impose pas une modification de la langue des présents statuts.
+
+La société peut établir des sièges administratifs, agences, ateliers, dépôts
+ou succursales en Belgique et à l'étranger.
+
+Article 3 — Objet
+
+La société a pour objet, en Belgique et à l'étranger, pour son compte propre ou
+pour le compte de tiers :
+
+- la conception, le développement, l'exploitation et la commercialisation de
+  logiciels et de services numériques fondés sur l'intelligence artificielle ;
+- le conseil, l'audit et la formation en matière de données, d'automatisation,
+  d'architecture logicielle et de systèmes d'intelligence artificielle ;
+- la création et l'exploitation de plateformes permettant la gestion, le test
+  et l'évaluation de prompts et de workflows automatisés ;
+- l'acquisition, la concession et l'exploitation de droits de propriété
+  intellectuelle liés directement ou indirectement à ces activités ;
+- toutes opérations commerciales, mobilières, immobilières ou financières se
+  rapportant directement ou indirectement à son objet.
+
+La société peut prendre des participations dans toute entreprise poursuivant
+un objet similaire ou complémentaire, lui accorder des prêts ou constituer des
+sûretés, dans les limites autorisées par la loi.
+
+Article 4 — Durée
+
+La société est constituée pour une durée illimitée. Elle peut être dissoute par
+décision de l'assemblée générale prise conformément aux dispositions légales.
+
+TITRE II — APPORTS, CAPITAUX PROPRES ET ACTIONS
+
+Article 5 — Apports initiaux
+
+Les fondateurs effectuent ensemble un apport en numéraire de cinquante mille
+euros (50 000 EUR), entièrement libéré lors de la constitution et versé sur un
+compte ouvert au nom de la société en formation.
+
+En contrepartie de ces apports, cent (100) actions nominatives sont émises :
+
+- Alice Martin souscrit quarante-cinq (45) actions en contrepartie d'un apport
+  de vingt-deux mille cinq cents euros (22 500 EUR), soit une participation de
+  45 % ;
+- Bob Dupont souscrit trente (30) actions en contrepartie d'un apport de quinze
+  mille euros (15 000 EUR), soit une participation de 30 % ;
+- Claire Leroy souscrit quinze (15) actions en contrepartie d'un apport de sept
+  mille cinq cents euros (7 500 EUR), soit une participation de 15 %. Elle ne
+  dispose d'aucun mandat d'administration ni de gestion journalière ;
+- Nova Ventures SRL souscrit dix (10) actions en contrepartie d'un apport de
+  cinq mille euros (5 000 EUR), soit une participation de 10 %. Elle ne dispose
+  d'aucun mandat d'administration ni de gestion journalière.
+
+Chaque action confère un droit égal dans la répartition des bénéfices et du
+solde de liquidation ainsi qu'une voix à l'assemblée générale.
+
+Article 6 — Registre des actions
+
+Les actions sont nominatives et inscrites dans le registre des actions tenu au
+siège. Le registre peut être tenu sous forme électronique dans le respect des
+conditions légales. Tout titulaire peut consulter les inscriptions relatives
+à ses propres titres.
+
+Article 7 — Cession des actions
+
+Toute cession d'actions à un tiers non associé est soumise à l'agrément préalable
+d'au moins la moitié des associés possédant ensemble au moins trois quarts des
+actions, déduction faite des actions dont la cession est proposée.
+
+L'associé qui souhaite céder ses actions notifie son projet à l'organe
+d'administration en indiquant l'identité du candidat acquéreur, le nombre
+d'actions concernées, le prix et les autres conditions de la cession.
+
+TITRE III — ADMINISTRATION ET REPRÉSENTATION
+
+Article 8 — Organe d'administration
+
+La société est administrée par un ou plusieurs administrateurs, personnes
+physiques ou morales, associés ou non, nommés par l'assemblée générale pour une
+durée déterminée ou indéterminée.
+
+Sont nommés premiers administrateurs pour une durée indéterminée :
+
+- Alice Martin, administratrice chargée de la direction générale et portant le
+  titre de directrice générale ;
+- Bob Dupont, administrateur chargé de la direction technique.
+
+Chaque administrateur peut accomplir tous les actes nécessaires ou utiles à la
+réalisation de l'objet, à l'exception de ceux que la loi ou les présents statuts
+réservent à l'assemblée générale.
+
+Article 9 — Représentation
+
+La société est valablement représentée à l'égard des tiers par deux
+administrateurs agissant conjointement. Pour les actes dont la valeur n'excède
+pas dix mille euros (10 000 EUR), la signature d'un seul administrateur suffit.
+
+L'organe d'administration peut conférer des mandats spéciaux à toute personne,
+associée ou non, et en fixer les pouvoirs et la rémunération.
+
+Article 10 — Gestion journalière
+
+La gestion journalière peut être déléguée à une ou plusieurs personnes. La
+décision de délégation précise si elles agissent seules, conjointement ou en
+collège. La personne déléguée porte le titre de délégué à la gestion journalière.
+
+TITRE IV — ASSEMBLÉE GÉNÉRALE
+
+Article 11 — Réunion et convocation
+
+L'assemblée générale ordinaire se réunit chaque année le troisième mardi du
+mois de mai à dix-huit heures au siège ou à l'endroit indiqué dans la
+convocation. Si ce jour est férié, l'assemblée est reportée au jour ouvrable
+suivant à la même heure.
+
+Les convocations sont communiquées au moins quinze jours avant l'assemblée par
+courrier électronique à l'adresse renseignée dans le registre des actions.
+
+Article 12 — Délibérations
+
+Chaque action donne droit à une voix. Sauf disposition légale impérative, les
+décisions sont adoptées à la majorité simple des voix exprimées. Les associés
+peuvent participer à distance au moyen d'un dispositif permettant de vérifier
+leur identité et de suivre directement les débats.
+
+Les procès-verbaux sont signés par les membres du bureau et conservés dans un
+registre au siège. Les copies destinées aux tiers sont signées par un
+administrateur habilité à représenter la société.
+
+TITRE V — EXERCICE SOCIAL, COMPTES ET AFFECTATION DU RÉSULTAT
+
+Article 13 — Exercice social
+
+L'exercice social commence le premier janvier et se termine le trente et un
+décembre de chaque année. Le premier exercice commence à la date d'acquisition
+de la personnalité juridique et se clôture le 31 décembre de la même année.
+
+Article 14 — Comptes annuels
+
+À la clôture de chaque exercice, l'organe d'administration établit l'inventaire
+et les comptes annuels conformément aux dispositions légales. Il soumet ces
+documents à l'approbation de l'assemblée générale dans les six mois de la
+clôture de l'exercice.
+
+Article 15 — Affectation du résultat
+
+L'assemblée générale décide de l'affectation du résultat sur proposition de
+l'organe d'administration. Toute distribution est subordonnée aux tests d'actif
+net et de liquidité prévus par le Code des sociétés et des associations.
+
+TITRE VI — DISSOLUTION ET DISPOSITIONS FINALES
+
+Article 16 — Dissolution et liquidation
+
+En cas de dissolution, l'assemblée générale nomme un ou plusieurs liquidateurs,
+détermine leurs pouvoirs et fixe leur rémunération. Après apurement du passif,
+le solde net est réparti entre les associés proportionnellement au nombre
+d'actions qu'ils détiennent.
+
+Article 17 — Élection de domicile
+
+Pour l'exécution des présents statuts, tout associé, administrateur ou
+liquidateur domicilié à l'étranger élit domicile au siège, où toutes les
+communications peuvent lui être valablement adressées.
+
+Article 18 — Droit applicable
+
+Les dispositions du Code belge des sociétés et des associations auxquelles il
+n'est pas valablement dérogé sont réputées inscrites dans les présents statuts.
+
+Fait à Namur, en deux exemplaires originaux.
+
+Pour Alice Martin                         Pour Bob Dupont
+Directrice générale                       Administrateur
+
+Pour Claire Leroy                         Pour Nova Ventures SRL
+Associée non dirigeante                   Sophie Lambert, représentante permanente
