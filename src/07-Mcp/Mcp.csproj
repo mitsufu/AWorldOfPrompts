@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\PromptDemos.Common\PromptDemos.Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="..\..\statuts-promptopolis.txt"
              Link="data\statuts-promptopolis.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

@@ -10,13 +10,10 @@ var statutesPath = Path.Combine(
     AppContext.BaseDirectory, "data", "statuts-promptopolis.txt");
 var statutes = await File.ReadAllTextAsync(statutesPath);
 
-Console.Write("MISSION > ");
-var mission = Console.ReadLine();
-if (string.IsNullOrWhiteSpace(mission))
-{
-    mission = "Prépare une note de synthèse sur l'actionnariat et la gouvernance "
-        + "de Promptopolis, en signalant toute incohérence.";
-}
+var mission = ConsoleInput.ReadOrDefault(
+    "MISSION",
+    "Prépare une note de synthèse sur l'actionnariat et la gouvernance "
+        + "de Promptopolis, en signalant toute incohérence.");
 
 WriteStep("ORCHESTRATEUR — délégation parallèle", ConsoleColor.Cyan);
 Console.WriteLine("├─ Agent juridique : gouvernance et pouvoirs");

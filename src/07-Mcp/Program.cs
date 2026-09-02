@@ -4,6 +4,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using PromptDemos.Common;
 
 const string ProtocolVersion = "2026-07-28";
 
@@ -30,10 +31,10 @@ static async Task RunClientAsync()
     Console.WriteLine(tool?["description"]);
     Console.WriteLine($"Input JSON Schema :\n{Pretty(tool?["inputSchema"])}");
 
-    Console.Write("\nRECHERCHE > ");
-    var query = Console.ReadLine();
-    if (string.IsNullOrWhiteSpace(query))
-        query = "répartition du capital et associés";
+    Console.Write("\n");
+    var query = ConsoleInput.ReadOrDefault(
+        "RECHERCHE",
+        "répartition du capital et associés");
 
     var result = await SendAsync(server, 2, "tools/call", new JsonObject
     {

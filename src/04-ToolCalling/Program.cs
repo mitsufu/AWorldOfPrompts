@@ -31,10 +31,9 @@ var tool = new
     strict = true
 };
 
-Console.Write("USER > ");
-var userText = Console.ReadLine();
-if (string.IsNullOrWhiteSpace(userText))
-    userText = "Quelle est la participation de Nova Ventures et est-ce une personne morale ?";
+var userText = ConsoleInput.ReadOrDefault(
+    "USER",
+    "Quelle est la participation de Nova Ventures et est-ce une personne morale ?");
 
 var firstRequest = new
 {

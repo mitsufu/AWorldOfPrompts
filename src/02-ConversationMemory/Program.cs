@@ -8,17 +8,17 @@ if (openAi is null)
     return;
 
 var messages = new List<Message>();
+const string defaultUserText = "Bonjour, je m'appelle Alice.";
 
 Console.WriteLine("Conversation avec mémoire — /reset pour oublier, /exit pour quitter.");
 
 while (true)
 {
+    Console.Write("\n");
     Console.ForegroundColor = ConsoleColor.Cyan;
-    Console.Write("\nUSER > ");
+    var userText = ConsoleInput.ReadOrDefault("USER", defaultUserText);
     Console.ResetColor();
-
-    var userText = Console.ReadLine();
-    if (userText is null || userText.Equals("/exit", StringComparison.OrdinalIgnoreCase))
+    if (userText.Equals("/exit", StringComparison.OrdinalIgnoreCase))
         break;
 
     if (userText.Equals("/reset", StringComparison.OrdinalIgnoreCase))
@@ -27,9 +27,6 @@ while (true)
         Console.WriteLine("Mémoire effacée.");
         continue;
     }
-
-    if (string.IsNullOrWhiteSpace(userText))
-        continue;
 
     messages.Add(new Message("user", userText));
 

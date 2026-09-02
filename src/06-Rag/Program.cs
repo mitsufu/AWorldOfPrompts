@@ -21,10 +21,10 @@ Console.WriteLine($"Modèle d'embedding : {openAi.EmbeddingModel}");
 var chunkVectors = await CreateEmbeddingsAsync(openAi, chunks);
 Console.WriteLine($"{chunkVectors.Count} vecteurs de {chunkVectors[0].Length} dimensions reçus");
 
-Console.Write("\nQUESTION > ");
-var question = Console.ReadLine();
-if (string.IsNullOrWhiteSpace(question))
-    question = "Qui sont les associés, quels sont leurs rôles et leurs participations ?";
+Console.Write("\n");
+var question = ConsoleInput.ReadOrDefault(
+    "QUESTION",
+    "Qui sont les associés, quels sont leurs rôles et leurs participations ?");
 
 var questionVector = (await CreateEmbeddingsAsync(openAi, [question]))[0];
 

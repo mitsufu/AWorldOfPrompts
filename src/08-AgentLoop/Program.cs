@@ -14,13 +14,10 @@ var statutesPath = Path.Combine(
 var articles = ParseArticles(await File.ReadAllTextAsync(statutesPath));
 var tools = CreateTools();
 
-Console.Write("OBJECTIF > ");
-var objective = Console.ReadLine();
-if (string.IsNullOrWhiteSpace(objective))
-{
-    objective = "Identifie tous les associés, leur rôle et leur participation, "
-        + "puis vérifie que la somme des participations vaut 100 %.";
-}
+var objective = ConsoleInput.ReadOrDefault(
+    "OBJECTIF",
+    "Identifie tous les associés, leur rôle et leur participation, "
+        + "puis vérifie que la somme des participations vaut 100 %.");
 
 Console.WriteLine("\nL'agent ne reçoit pas les statuts directement.");
 Console.WriteLine("Tools disponibles : lister_articles, lire_article, additionner_pourcentages");

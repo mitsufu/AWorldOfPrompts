@@ -6,10 +6,9 @@ using var openAi = OpenAiDemo.Create();
 if (openAi is null)
     return;
 
-Console.Write("USER > ");
-var userText = Console.ReadLine();
-if (string.IsNullOrWhiteSpace(userText))
-    userText = "Explique en une phrase ce qu'est un LLM.";
+var userText = ConsoleInput.ReadOrDefault(
+    "USER",
+    "Explique en une phrase ce qu'est un LLM.");
 
 var request = new
 {
