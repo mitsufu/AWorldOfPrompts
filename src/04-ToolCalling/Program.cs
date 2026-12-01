@@ -45,7 +45,7 @@ var firstRequest = new
 };
 
 WriteBoundary("CLIENT → LLM", ConsoleColor.Cyan);
-Console.WriteLine(JsonSerializer.Serialize(firstRequest, DemoJson.Pretty));
+JsonConsole.WriteLine(JsonSerializer.Serialize(firstRequest, DemoJson.Pretty));
 
 using var firstResponse = await openAi.Http.PostAsJsonAsync(
     OpenAiDemo.ResponsesEndpoint, firstRequest, DemoJson.Default);
@@ -61,20 +61,22 @@ var call = ExtractFunctionCall(firstResponseJson);
 if (call is null)
 {
     Console.Error.WriteLine("Le LLM n'a demandé aucun appel de fonction.");
-    Console.Error.WriteLine(DemoJson.PrettyPrint(firstResponseJson));
+    JsonConsole.WriteLine(DemoJson.PrettyPrint(firstResponseJson), error: true);
     return;
 }
 
 WriteBoundary("LLM → CLIENT", ConsoleColor.Yellow);
 Console.WriteLine($"Tool      : {call.Name}");
-Console.WriteLine($"Arguments : {call.Arguments}");
+Console.Write("Arguments : ");
+JsonConsole.WriteLine(call.Arguments);
 Console.WriteLine($"Call ID   : {call.CallId}");
 
 var toolOutput = await ExecuteToolAsync(call, registryPath);
 
 WriteBoundary("CLIENT — EXÉCUTION LOCALE", ConsoleColor.Magenta);
 Console.WriteLine($"Lecture de : {registryPath}");
-Console.WriteLine($"Résultat   : {toolOutput}");
+Console.Write("Résultat   : ");
+JsonConsole.WriteLine(toolOutput);
 
 var secondRequest = new
 {
@@ -93,7 +95,7 @@ var secondRequest = new
 };
 
 WriteBoundary("CLIENT → LLM", ConsoleColor.Cyan);
-Console.WriteLine(JsonSerializer.Serialize(secondRequest, DemoJson.Pretty));
+JsonConsole.WriteLine(JsonSerializer.Serialize(secondRequest, DemoJson.Pretty));
 
 using var secondResponse = await openAi.Http.PostAsJsonAsync(
     OpenAiDemo.ResponsesEndpoint, secondRequest, DemoJson.Default);
@@ -176,7 +178,7 @@ static void WriteBoundary(string title, ConsoleColor color)
 static void WriteHttpError(HttpResponseMessage response, string json)
 {
     Console.Error.WriteLine($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
-    Console.Error.WriteLine(DemoJson.PrettyPrint(json));
+    JsonConsole.WriteLine(DemoJson.PrettyPrint(json), error: true);
 }
 
 record FunctionCall(string Name, string Arguments, string CallId);

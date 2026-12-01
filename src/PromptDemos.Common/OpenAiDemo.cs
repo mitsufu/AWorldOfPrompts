@@ -57,12 +57,25 @@ public static class DemoJson
             WriteIndented = true
         };
 
-    public static string PrettyPrint(string json)
+    public static string PrettyPrint(string json, bool fullResponse = false)
     {
         try
         {
             using var document = JsonDocument.Parse(json);
-            return JsonSerializer.Serialize(document.RootElement, Pretty);
+            var root = document.RootElement;
+            if (fullResponse)
+                return JsonSerializer.Serialize(root, Pretty);
+
+            var fields = new Dictionary<string, JsonElement>();
+            if (root.ValueKind == JsonValueKind.Object)
+            {
+                if (root.TryGetProperty("output", out var output))
+                    fields.Add("output", output);
+                if (root.TryGetProperty("tools", out var tools))
+                    fields.Add("tools", tools);
+            }
+
+            return JsonSerializer.Serialize(fields, Pretty);
         }
         catch (JsonException)
         {

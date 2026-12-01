@@ -63,7 +63,7 @@ dotnet run --project .\src\03-StructuredOutput
 Le programme charge les statuts fictifs situés à la racine dans
 `statuts-promptopolis.txt`. Ce même document est réutilisé par les démos
 suivantes. La trace montre
-successivement le schéma et le document envoyés, la réponse HTTP brute, puis
+successivement le schéma et le document envoyés, les champs `output` et `tools` de la réponse, puis
 les objets parcourus par le code client. Un autre fichier peut être fourni en
 argument :
 

@@ -55,7 +55,7 @@ for (var turn = 1; turn <= maxTurns; turn++)
     if (!response.IsSuccessStatusCode)
     {
         Console.Error.WriteLine($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
-        Console.Error.WriteLine(DemoJson.PrettyPrint(responseJson));
+        JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson), error: true);
         return;
     }
 
@@ -72,7 +72,7 @@ for (var turn = 1; turn <= maxTurns; turn++)
     foreach (var call in calls)
     {
         WriteBoundary($"LLM → CLIENT — {call.Name}", ConsoleColor.Yellow);
-        Console.WriteLine(call.Arguments);
+        JsonConsole.WriteLine(call.Arguments);
 
         var result = deterministic
             ? ExecutePluralTool(call)

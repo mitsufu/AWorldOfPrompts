@@ -40,7 +40,7 @@ while (true)
     Console.ForegroundColor = ConsoleColor.DarkGray;
     Console.WriteLine($"\nMÉMOIRE > {messages.Count} message(s)");
     Console.ResetColor();
-    Console.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
+    JsonConsole.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
 
     using var response = await openAi.Http.PostAsJsonAsync(
         OpenAiDemo.ResponsesEndpoint, request, DemoJson.Default);
@@ -49,7 +49,7 @@ while (true)
     if (!response.IsSuccessStatusCode)
     {
         Console.Error.WriteLine($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
-        Console.Error.WriteLine(DemoJson.PrettyPrint(responseJson));
+        JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson), error: true);
         messages.RemoveAt(messages.Count - 1);
         continue;
     }
@@ -58,7 +58,7 @@ while (true)
     if (answer is null)
     {
         Console.Error.WriteLine("La réponse ne contient aucun texte exploitable.");
-        Console.Error.WriteLine(DemoJson.PrettyPrint(responseJson));
+        JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson), error: true);
         messages.RemoveAt(messages.Count - 1);
         continue;
     }

@@ -88,7 +88,7 @@ var request = new
 Console.ForegroundColor = ConsoleColor.Cyan;
 Console.WriteLine("\n> HTTP — JSON Schema imposé au modèle");
 Console.ResetColor();
-Console.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
+JsonConsole.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
 
 using var response = await openAi.Http.PostAsJsonAsync(
     OpenAiDemo.ResponsesEndpoint, request, DemoJson.Default);
@@ -97,7 +97,7 @@ var responseJson = await response.Content.ReadAsStringAsync();
 Console.ForegroundColor = ConsoleColor.Yellow;
 Console.WriteLine($"\n< HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
 Console.ResetColor();
-Console.WriteLine(DemoJson.PrettyPrint(responseJson));
+JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson));
 
 if (!response.IsSuccessStatusCode)
     return;

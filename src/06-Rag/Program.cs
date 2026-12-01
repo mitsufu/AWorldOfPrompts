@@ -73,7 +73,7 @@ var responseJson = await response.Content.ReadAsStringAsync();
 if (!response.IsSuccessStatusCode)
 {
     Console.Error.WriteLine($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
-    Console.Error.WriteLine(DemoJson.PrettyPrint(responseJson));
+    JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson), error: true);
     return;
 }
 
@@ -105,7 +105,7 @@ static async Task<List<float[]>> CreateEmbeddingsAsync(
 
     if (!response.IsSuccessStatusCode)
         throw new HttpRequestException(
-            $"Embeddings HTTP {(int)response.StatusCode}: {DemoJson.PrettyPrint(json)}");
+            $"Embeddings HTTP {(int)response.StatusCode}: {DemoJson.PrettyPrint(json, fullResponse: true)}");
 
     using var document = JsonDocument.Parse(json);
 

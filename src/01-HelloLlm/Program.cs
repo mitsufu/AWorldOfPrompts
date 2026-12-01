@@ -26,7 +26,7 @@ Console.WriteLine("POST /v1/responses HTTP/1.1");
 Console.WriteLine("Host: api.openai.com");
 Console.WriteLine("Authorization: Bearer ***");
 Console.WriteLine("Content-Type: application/json\n");
-Console.WriteLine(requestJson);
+JsonConsole.WriteLine(requestJson);
 
 using var content = new StringContent(requestJson, Encoding.UTF8, "application/json");
 using var response = await openAi.Http.PostAsync(OpenAiDemo.ResponsesEndpoint, content);
@@ -35,7 +35,7 @@ var responseJson = await response.Content.ReadAsStringAsync();
 Console.ForegroundColor = ConsoleColor.Yellow;
 Console.WriteLine($"\n< HTTP {(int)response.StatusCode} {response.ReasonPhrase}");
 Console.ResetColor();
-Console.WriteLine(DemoJson.PrettyPrint(responseJson));
+JsonConsole.WriteLine(DemoJson.PrettyPrint(responseJson, fullResponse: true));
 
 if (!response.IsSuccessStatusCode)
     return;

@@ -29,7 +29,8 @@ static async Task RunClientAsync()
     Console.WriteLine($"\nTOOL DÉCOUVERT : {tool?["name"]}");
     Console.ResetColor();
     Console.WriteLine(tool?["description"]);
-    Console.WriteLine($"Input JSON Schema :\n{Pretty(tool?["inputSchema"])}");
+    Console.WriteLine("Input JSON Schema :");
+    JsonConsole.WriteLine(Pretty(tool?["inputSchema"]));
 
     Console.Write("\n");
     var query = ConsoleInput.ReadOrDefault(
@@ -217,7 +218,7 @@ static void Trace(string title, JsonNode message, ConsoleColor color)
     Console.ForegroundColor = color;
     Console.WriteLine($"\n--- {title} ---");
     Console.ResetColor();
-    Console.WriteLine(Pretty(message));
+    JsonConsole.WriteLine(Pretty(message));
 }
 
 static string Pretty(JsonNode? node) => node?.ToJsonString(new JsonSerializerOptions
