@@ -9,13 +9,13 @@ using var openAi = OpenAiDemo.Create();
 if (openAi is null)
     return;
 
-var statutesPath = Path.Combine(
+var statutsPath = Path.Combine(
     AppContext.BaseDirectory, "data", "statuts-promptopolis.txt");
-var statutes = await File.ReadAllTextAsync(statutesPath);
-var chunks = SplitByArticle(statutes);
+var statuts = await File.ReadAllTextAsync(statutsPath);
+var chunks = SplitByArticle(statuts);
 
 WriteStep("1. INDEXATION", ConsoleColor.Magenta);
-Console.WriteLine($"{chunks.Count} extraits créés depuis {Path.GetFileName(statutesPath)}");
+Console.WriteLine($"{chunks.Count} extraits créés depuis {Path.GetFileName(statutsPath)}");
 Console.WriteLine($"Modèle d'embedding : {openAi.EmbeddingModel}");
 
 var chunkVectors = await CreateEmbeddingsAsync(openAi, chunks);
@@ -35,13 +35,14 @@ var retrievedChunks = chunks
         CosineSimilarity(questionVector, chunkVectors[index])))
     .OrderByDescending(chunk => chunk.Score)
     .Take(retrievedChunkCount)
-    .ToList();
+    .ToArray();
 
 WriteStep("2. RETRIEVAL — similarité cosinus calculée en C#", ConsoleColor.Yellow);
-foreach (var chunk in retrievedChunks)
+for (var index = 0; index < retrievedChunks.Length; index++)
 {
+    var chunk = retrievedChunks[index];
     var title = chunk.Text.Split('\n', StringSplitOptions.RemoveEmptyEntries).First();
-    Console.WriteLine($"{chunk.Score:F3} | extrait {chunk.Index} | {title}");
+    Console.WriteLine($"Extrait {index + 1} | score cosinus : {chunk.Score:F3} | {title}");
 }
 
 var context = string.Join("\n\n", retrievedChunks.Select((chunk, index) =>
@@ -56,7 +57,13 @@ var augmentedPrompt = $"""
     """;
 
 WriteStep("3. AUGMENTED PROMPT — seuls les extraits retenus", ConsoleColor.Cyan);
-Console.WriteLine(augmentedPrompt);
+Console.WriteLine($"QUESTION\n{question}\n\nCONTEXTE RETROUVÉ");
+for (var index = 0; index < retrievedChunks.Length; index++)
+{
+    var chunk = retrievedChunks[index];
+    Console.WriteLine($"\n[Extrait {index + 1}] — score cosinus : {chunk.Score:F3}");
+    Console.WriteLine(chunk.Text);
+}
 
 var request = new
 {
@@ -79,6 +86,9 @@ if (!response.IsSuccessStatusCode)
 
 WriteStep("4. GENERATION", ConsoleColor.Green);
 Console.WriteLine(Responses.ExtractOutputText(responseJson));
+
+WriteStep("REQUÊTE HTTP DE GÉNÉRATION — JSON ENVOYÉ", ConsoleColor.Cyan);
+JsonConsole.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
 
 static List<string> SplitByArticle(string document)
 {

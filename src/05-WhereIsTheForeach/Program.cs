@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using PromptDemos.Common;
 
-const bool deterministic = false;
+const bool deterministic = false; // false pour laisser le LLM décider du foreach + if
 const int maxTurns = 10;
 
 using var openAi = OpenAiDemo.Create();
@@ -11,7 +11,7 @@ if (openAi is null)
     return;
 
 var dataDirectory = Path.Combine(AppContext.BaseDirectory, "data");
-var statutes = await File.ReadAllTextAsync(
+var statuts = await File.ReadAllTextAsync(
     Path.Combine(dataDirectory, "statuts-promptopolis.txt"));
 
 var tool = deterministic
@@ -26,11 +26,13 @@ WriteBoundary(
         : "MODE LLM — boucle + if pilotés par le modèle",
     ConsoleColor.White);
 Console.WriteLine($"Tool enregistré : {(deterministic ? "SendEmailToAssociates" : "SendEmailToAssociate")}");
-Console.WriteLine($"Statuts chargés : {statutes.Length} caractères");
+Console.WriteLine($"Statuts chargés : {statuts.Length} caractères");
 
-object input = statutes;
+object input = statuts;
 string? previousResponseId = null;
+var history = new List<object>();
 
+var toolCallCount = 0;
 for (var turn = 1; turn <= maxTurns; turn++)
 {
     var request = new Dictionary<string, object?>
@@ -46,7 +48,7 @@ for (var turn = 1; turn <= maxTurns; turn++)
     if (previousResponseId is not null)
         request["previous_response_id"] = previousResponseId;
 
-    WriteBoundary($"CLIENT → LLM — TOUR {turn}", ConsoleColor.Cyan);
+    WriteBoundary($"CLIENT → LLM — REQUÊTE HTTP {turn}", ConsoleColor.Cyan);
 
     using var response = await openAi.Http.PostAsJsonAsync(
         OpenAiDemo.ResponsesEndpoint, request, DemoJson.Default);
@@ -59,10 +61,19 @@ for (var turn = 1; turn <= maxTurns; turn++)
         return;
     }
 
+    using var document = JsonDocument.Parse(responseJson);
+    var responseOutput = document.RootElement.GetProperty("output");
+    foreach (var item in responseOutput.EnumerateArray())
+        history.Add(item.Clone());
+
     var calls = ExtractFunctionCalls(responseJson);
     if (calls.Count == 0)
     {
-        WriteBoundary("LLM → USER", ConsoleColor.Green);
+        WriteBoundary("HISTORIQUE JSON — RÉPONSES ET RÉSULTATS D’OUTILS", ConsoleColor.Yellow);
+        JsonConsole.WriteLine(JsonSerializer.Serialize(
+            new { output = history, tools = new[] { tool } }, DemoJson.Pretty));
+
+        WriteBoundary($"LLM → USER — RÉPONSE FINALE ({toolCallCount} appel(s) d’outil)", ConsoleColor.Green);
         Console.WriteLine(Responses.ExtractOutputText(responseJson));
         return;
     }
@@ -71,7 +82,8 @@ for (var turn = 1; turn <= maxTurns; turn++)
 
     foreach (var call in calls)
     {
-        WriteBoundary($"LLM → CLIENT — {call.Name}", ConsoleColor.Yellow);
+        toolCallCount++;
+        WriteBoundary($"LLM → CLIENT — APPEL D’OUTIL {toolCallCount} : {call.Name}", ConsoleColor.Yellow);
         JsonConsole.WriteLine(call.Arguments);
 
         var result = deterministic
@@ -86,6 +98,7 @@ for (var turn = 1; turn <= maxTurns; turn++)
         });
     }
 
+    history.AddRange(outputs);
     previousResponseId = ExtractResponseId(responseJson);
     input = outputs;
 }

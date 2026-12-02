@@ -82,8 +82,13 @@ modèle. Une seconde requête produit enfin la réponse destinée à l'utilisate
 dotnet run --project .\src\04-ToolCalling
 ```
 
-Appuyez directement sur Entrée pour rechercher Nova Ventures. La trace affiche
-les passages successifs de la frontière `CLIENT → LLM → CLIENT → LLM → USER`.
+Saisissez d'abord un bonjour, puis appuyez sur Entrée sur une ligne vide pour
+poser la question par défaut « Quelle est la participation de Nova Ventures ? ».
+Le modèle choisit quand
+appeler le tool. La trace indique aussi les tours sans appel d'outil.
+Chaque requête affiche l'historique complet dans `input`, avec les messages,
+les appels d'outil et leurs résultats.
+Utilisez `/reset` pour effacer le contexte et `/exit` pour quitter.
 
 ## Démo 05 — Où mettre le foreach ?
 

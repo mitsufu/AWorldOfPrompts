@@ -6,9 +6,9 @@ using var openAi = OpenAiDemo.Create();
 if (openAi is null)
     return;
 
-var statutesPath = Path.Combine(
+var statutsPath = Path.Combine(
     AppContext.BaseDirectory, "data", "statuts-promptopolis.txt");
-var statutes = await File.ReadAllTextAsync(statutesPath);
+var statuts = await File.ReadAllTextAsync(statutsPath);
 
 var mission = ConsoleInput.ReadOrDefault(
     "MISSION",
@@ -26,7 +26,7 @@ var legalTask = RunAgentAsync(
         + "les rôles officiels, les pouvoirs et les règles de décision. "
         + "Produis un rapport factuel et concis en français.",
     mission,
-    statutes);
+    statuts);
 
 var financialTask = RunAgentAsync(
     openAi,
@@ -35,7 +35,7 @@ var financialTask = RunAgentAsync(
         + "les participations et leur cohérence arithmétique. "
         + "Produis un rapport factuel et concis en français.",
     mission,
-    statutes);
+    statuts);
 
 var reports = await Task.WhenAll(legalTask, financialTask);
 

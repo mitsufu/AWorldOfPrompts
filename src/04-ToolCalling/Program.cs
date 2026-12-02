@@ -31,86 +31,98 @@ var tool = new
     strict = true
 };
 
-var userText = ConsoleInput.ReadOrDefault(
-    "USER",
-    "Quelle est la participation de Nova Ventures et est-ce une personne morale ?");
+const string defaultUserText = "Quelle est la participation de Nova Ventures ?";
+const int maxToolCalls = 5;
+var history = new List<object>();
 
-var firstRequest = new
+Console.WriteLine("Conversation avec tool calling — /reset pour oublier, /exit pour quitter.");
+Console.WriteLine("Commencez par un bonjour, puis appuyez sur Entrée pour essayer l'outil.");
+
+while (true)
 {
-    model = openAi.Model,
-    instructions = "Réponds en français. Consulte obligatoirement le registre avec le tool fourni.",
-    input = userText,
-    tools = new[] { tool },
-    tool_choice = "required"
-};
+    Console.Write($"\nUSER (default: {defaultUserText}) > ");
+    var userText = Console.ReadLine();
+    if (userText is null || userText.Equals("/exit", StringComparison.OrdinalIgnoreCase))
+        break;
 
-WriteBoundary("CLIENT → LLM", ConsoleColor.Cyan);
-JsonConsole.WriteLine(JsonSerializer.Serialize(firstRequest, DemoJson.Pretty));
-
-using var firstResponse = await openAi.Http.PostAsJsonAsync(
-    OpenAiDemo.ResponsesEndpoint, firstRequest, DemoJson.Default);
-var firstResponseJson = await firstResponse.Content.ReadAsStringAsync();
-
-if (!firstResponse.IsSuccessStatusCode)
-{
-    WriteHttpError(firstResponse, firstResponseJson);
-    return;
-}
-
-var call = ExtractFunctionCall(firstResponseJson);
-if (call is null)
-{
-    Console.Error.WriteLine("Le LLM n'a demandé aucun appel de fonction.");
-    JsonConsole.WriteLine(DemoJson.PrettyPrint(firstResponseJson), error: true);
-    return;
-}
-
-WriteBoundary("LLM → CLIENT", ConsoleColor.Yellow);
-Console.WriteLine($"Tool      : {call.Name}");
-Console.Write("Arguments : ");
-JsonConsole.WriteLine(call.Arguments);
-Console.WriteLine($"Call ID   : {call.CallId}");
-
-var toolOutput = await ExecuteToolAsync(call, registryPath);
-
-WriteBoundary("CLIENT — EXÉCUTION LOCALE", ConsoleColor.Magenta);
-Console.WriteLine($"Lecture de : {registryPath}");
-Console.Write("Résultat   : ");
-JsonConsole.WriteLine(toolOutput);
-
-var secondRequest = new
-{
-    model = openAi.Model,
-    previous_response_id = ExtractResponseId(firstResponseJson),
-    input = new[]
+    if (userText.Equals("/reset", StringComparison.OrdinalIgnoreCase))
     {
-        new
+        history.Clear();
+        Console.WriteLine("Mémoire effacée.");
+        continue;
+    }
+
+    var input = new List<object>(history)
+    {
+        new { role = "user", content = string.IsNullOrWhiteSpace(userText) ? defaultUserText : userText }
+    };
+
+    for (var toolCalls = 0; toolCalls <= maxToolCalls; toolCalls++)
+    {
+        var request = new Dictionary<string, object>
         {
-            type = "function_call_output",
-            call_id = call.CallId,
-            output = toolOutput
+            ["model"] = openAi.Model,
+            ["instructions"] = "Réponds en français. Discute normalement avec l'utilisateur. "
+                + "Consulte le registre uniquement si la demande nécessite d'y vérifier "
+                + "une information sur un associé de Promptopolis.",
+            ["input"] = input,
+            ["tools"] = new[] { tool },
+            ["tool_choice"] = "auto",
+            ["parallel_tool_calls"] = false
+        };
+
+        WriteBoundary("CLIENT → LLM", ConsoleColor.Cyan);
+        JsonConsole.WriteLine(JsonSerializer.Serialize(request, DemoJson.Pretty));
+
+        using var response = await openAi.Http.PostAsJsonAsync(
+            OpenAiDemo.ResponsesEndpoint, request, DemoJson.Default);
+        var responseJson = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode)
+        {
+            WriteHttpError(response, responseJson);
+            break;
         }
-    },
-    tools = new[] { tool }
-};
 
-WriteBoundary("CLIENT → LLM", ConsoleColor.Cyan);
-JsonConsole.WriteLine(JsonSerializer.Serialize(secondRequest, DemoJson.Pretty));
+        using var document = JsonDocument.Parse(responseJson);
+        var output = document.RootElement.GetProperty("output");
+        var call = ExtractFunctionCall(output);
+        if (call is null)
+        {
+            WriteBoundary("LLM → USER", ConsoleColor.Green);
+            if (toolCalls == 0)
+                Console.WriteLine("Aucun appel d'outil sur ce tour.");
 
-using var secondResponse = await openAi.Http.PostAsJsonAsync(
-    OpenAiDemo.ResponsesEndpoint, secondRequest, DemoJson.Default);
-var secondResponseJson = await secondResponse.Content.ReadAsStringAsync();
+            var answer = Responses.ExtractOutputText(responseJson);
+            Console.WriteLine(answer ?? "La réponse ne contient aucun texte.");
+            if (answer is not null)
+            {
+                AppendOutput(input, output);
+                history = input;
+            }
+            break;
+        }
 
-if (!secondResponse.IsSuccessStatusCode)
-{
-    WriteHttpError(secondResponse, secondResponseJson);
-    return;
+        if (toolCalls == maxToolCalls)
+        {
+            Console.Error.WriteLine("Limite d'appels d'outil atteinte pour ce tour.");
+            break;
+        }
+
+        WriteBoundary("LLM → CLIENT", ConsoleColor.Yellow);
+        Console.WriteLine($"Tool      : {call.Name}");
+        Console.Write("Arguments : ");
+        JsonConsole.WriteLine(call.Arguments);
+        Console.WriteLine($"Call ID   : {call.CallId}");
+
+        WriteBoundary("CLIENT — EXÉCUTION LOCALE", ConsoleColor.Magenta);
+        var toolOutput = await ExecuteToolAsync(call, registryPath);
+        Console.Write("Résultat   : ");
+        JsonConsole.WriteLine(toolOutput);
+
+        AppendOutput(input, output);
+        input.Add(new { type = "function_call_output", call_id = call.CallId, output = toolOutput });
+    }
 }
-
-var answer = Responses.ExtractOutputText(secondResponseJson);
-
-WriteBoundary("LLM → USER", ConsoleColor.Green);
-Console.WriteLine(answer ?? "La réponse ne contient aucun texte.");
 
 static async Task<string> ExecuteToolAsync(FunctionCall call, string registryPath)
 {
@@ -144,11 +156,9 @@ static async Task<string> ExecuteToolAsync(FunctionCall call, string registryPat
     }, DemoJson.Default);
 }
 
-static FunctionCall? ExtractFunctionCall(string json)
+static FunctionCall? ExtractFunctionCall(JsonElement output)
 {
-    using var document = JsonDocument.Parse(json);
-
-    foreach (var item in document.RootElement.GetProperty("output").EnumerateArray())
+    foreach (var item in output.EnumerateArray())
     {
         if (item.GetProperty("type").GetString() != "function_call")
             continue;
@@ -162,10 +172,10 @@ static FunctionCall? ExtractFunctionCall(string json)
     return null;
 }
 
-static string ExtractResponseId(string json)
+static void AppendOutput(List<object> input, JsonElement output)
 {
-    using var document = JsonDocument.Parse(json);
-    return document.RootElement.GetProperty("id").GetString()!;
+    foreach (var item in output.EnumerateArray())
+        input.Add(item.Clone());
 }
 
 static void WriteBoundary(string title, ConsoleColor color)
